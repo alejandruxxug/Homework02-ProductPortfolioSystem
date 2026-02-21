@@ -1,8 +1,6 @@
 package classes;
 
-import exceptions.DuplicateCodeException;
-import exceptions.ProductDoesntExistException;
-import exceptions.SupplierDoesntExistException;
+import exceptions.*;
 
 import java.io.Serializable;
 
@@ -26,54 +24,77 @@ public class Portfolio implements Serializable {
     }
 
     public void addSupplier(Supplier supplier){
-        for (Supplier s: suppliers) {
-            if (!isNull(s) && s.getId() == supplier.getId()) {
-                throw new DuplicateCodeException("Omg cant have an existing one be a existing one dummmyyy");
+        try {
+            for (Supplier s : suppliers) {
+                if (!isNull(s) && s.getId() == supplier.getId()) {
+                    throw new DuplicateCodeException("Omg cant have an existing one be a existing one dummmyyy");
+                }
             }
-        }
 
-        for (Supplier s: suppliers) {
-            if(isNull(s)) {
-                s = supplier;
-                return;
+            for (int i = 0; i < suppliers.length; i++) {
+                if (isNull(suppliers[i])) {
+                    suppliers[i] = supplier;
+                    IO.println("Supplier added super succesfully!💋");
+                    return;
+                }
             }
+            throw new MaxCapacityException("OMG STOPPP you cant add more than the max capacity DUMBAHHH");
+        } catch (DuplicateCodeException e) {
+            IO.println(e.getMessage());
+        } catch (MaxCapacityException e) {
+            IO.println(e.getMessage());
         }
 
     }
 
-    public void addClient(Client client){
-        for (Client s: clients) {
-            if (!isNull(s) && s.getId() == client.getId()) {
-                throw new DuplicateCodeException("Omg cant have an existing one be a existing one dummmyyy");
+    public void addClient(Client client) {
+        try {
+            for (Client s : clients) {
+                if (!isNull(s) && s.getId() == client.getId()) {
+                    throw new DuplicateCodeException("Omg cant have an existing one be a existing one dummmyyy");
+                }
             }
-        }
 
-        for (Client s: clients) {
-            if(isNull(s)) {
-                s = client;
-                return;
+            for (int i = 0; i < clients.length; i++) {
+                if (isNull(clients[i])) {
+                    clients[i] = client;
+                    IO.println("Client added super succesfully!💋");
+                    return;
+                }
             }
+
+            throw new MaxCapacityException("OMG STOPPP you cant add more than the max capacity DUMBAHHH");
+        } catch (DuplicateCodeException e) {
+            IO.println(e.getMessage());
+        } catch (MaxCapacityException e) {
+            IO.println(e.getMessage());
         }
 
     }
 
     public void addProduct(Product product){
-        for (Product s: products) {
-            if (!isNull(s) && s.getId() == product.getId()) {
-                throw new DuplicateCodeException("Omg cant have an existing one be a existing one dummmyyy");
+        try {
+            for (Product s : products) {
+                if (!isNull(s) && s.getId() == product.getId()) {
+                    throw new DuplicateCodeException("Omg cant have an existing one be a existing one dummmyyy");
+                }
             }
-        }
 
-        for (Product s: products) {
-            if(isNull(s)) {
-                s = product;
-                return;
+            for (int i=0; i<products.length; i++) {
+                if (isNull(products[i])) {
+                    products[i] = product;
+                    IO.println("Product added super succesfully!💋");
+                    return;
+                }
             }
+        } catch (DuplicateCodeException e) {
+            IO.println(e.getMessage());
         }
 
     }
 
-    public Supplier seachSupplier(int idSupplier){
+    public Supplier searchSupplier(int idSupplier){
+
         for (Supplier s: suppliers) {
             if (!isNull(s) && s.getId()==idSupplier){
                 return s;
@@ -94,27 +115,43 @@ public class Portfolio implements Serializable {
 
     public void listSuppliers(){
         for (Supplier s: suppliers){
-            IO.println(s.toString());
+            if (!isNull(s)) {
+                IO.println(s.toString());
+            }
         }
     }
 
     public void listClients(){
         for (Client c: clients){
-            IO.println(c.toString());
+            if (!isNull(c)) {
+                IO.println(c.toString());
+            }
         }
     }
 
     public void listProducts(){
-        for (Product p: products){
-            IO.println(p.toString());
+        for (Product p: products) {
+            if (!isNull(p)) {
+                IO.println(p.toString());
+            }
         }
     }
 
     public void addStockToProduct(int idProduct, int amount){
-        searchProduct(idProduct).addStock(amount);
+        try {
+            searchProduct(idProduct).addStock(amount);
+        } catch (ProductDoesntExistException e) {
+            IO.println(e.getMessage());
+        }
     }
 
     public void sellProduct(int idProduct, int amount){
-        searchProduct(idProduct).addStock(amount);
+        try {
+            searchProduct(idProduct).sell(amount);
+        } catch (ProductDoesntExistException e)  {
+            IO.println(e.getMessage());
+        } catch (InsufficientStockException e) {
+            IO.println(e.getMessage());
+        }
     }
 }

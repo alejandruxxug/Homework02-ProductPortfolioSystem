@@ -53,4 +53,15 @@ public class Product implements Serializable {
     public int getIdSupplier() {
         return supplier.getId();
     }
+
+    @Override
+    public String toString() {
+        return "Product{" +
+                "code=" + code +
+                ", name='" + name + '\'' +
+                ", price=" + price +
+                ", stock=" + stock +
+                ", supplier=" + supplier.getId() +
+                '}';
+    }
 }
