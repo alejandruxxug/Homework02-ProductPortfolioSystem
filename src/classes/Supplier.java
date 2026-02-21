@@ -1,6 +1,8 @@
 package classes;
 
-public class Supplier {
+import java.io.Serializable;
+
+public class Supplier implements Serializable {
     private static int counter =0;
     private int id;
     private String name;

@@ -1,6 +1,8 @@
 package classes;
 
-public class Client {
+import java.io.Serializable;
+
+public class Client implements Serializable {
     private static int counter = 0;
     private int id;
     private String name;

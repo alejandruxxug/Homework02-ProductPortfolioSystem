@@ -2,10 +2,13 @@ package classes;
 
 import exceptions.DuplicateCodeException;
 import exceptions.ProductDoesntExistException;
+import exceptions.SupplierDoesntExistException;
+
+import java.io.Serializable;
 
 import static java.util.Objects.isNull;
 
-public class Portfolio {
+public class Portfolio implements Serializable {
     private Supplier[] suppliers;
     private Client[] clients;
     private Product[] products;
@@ -70,7 +73,15 @@ public class Portfolio {
 
     }
 
-    public Supplier seachSupplier(int idSupplier){}
+    public Supplier seachSupplier(int idSupplier){
+        for (Supplier s: suppliers) {
+            if (!isNull(s) && s.getId()==idSupplier){
+                return s;
+            }
+        }
+
+        throw new SupplierDoesntExistException("OMGGGG it the Supplier DOESNT exist DUMBAHH");
+    }
 
     public Product searchProduct(int idProduct){
         for (Product p: products){
@@ -78,15 +89,26 @@ public class Portfolio {
                 return p;
             }
         }
-
         throw new ProductDoesntExistException("OMG STOPPP it doesnt exist bitchhhhh");
     }
 
-    public void listSuppliers(){}
+    public void listSuppliers(){
+        for (Supplier s: suppliers){
+            IO.println(s.toString());
+        }
+    }
 
-    public void listClients(){}
+    public void listClients(){
+        for (Client c: clients){
+            IO.println(c.toString());
+        }
+    }
 
-    public void listProducts(){}
+    public void listProducts(){
+        for (Product p: products){
+            IO.println(p.toString());
+        }
+    }
 
     public void addStockToProduct(int idProduct, int amount){
         searchProduct(idProduct).addStock(amount);

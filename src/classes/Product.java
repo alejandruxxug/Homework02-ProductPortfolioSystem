@@ -2,7 +2,9 @@ package classes;
 
 import exceptions.InsufficientStockException;
 
-public class Product {
+import java.io.Serializable;
+
+public class Product implements Serializable {
     private static int counter=0;
     private int code;
     private String name;
@@ -48,7 +50,7 @@ public class Product {
         return stock;
     }
 
-    public int getidSupplier() {
+    public int getIdSupplier() {
         return supplier.getId();
     }
 }
